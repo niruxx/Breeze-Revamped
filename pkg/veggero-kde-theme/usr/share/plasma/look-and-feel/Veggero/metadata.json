@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Veggero Author"
+            }
+        ],
+        "Description": "Light, airy, adaptive Global Theme with rounded geometry and accent-tinted chrome",
+        "Id": "Veggero",
+        "License": "GPL-3.0-or-later",
+        "Name": "Veggero",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-APIVersion": "2"
+}

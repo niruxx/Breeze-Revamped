@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" shape-rendering="geometricPrecision">
+  <style id="current-color-scheme" type="text/css">
+    .ColorScheme-Background { color: #1e222b; }
+    .ColorScheme-Text { color: #e8ecf4; }
+    .ColorScheme-Highlight { color: #3b8bf6; }
+    .ColorScheme-ViewBackground { color: #181b22; }
+  </style>
+
+  <!-- Hints -->
+  <rect id="hint-tile-center" x="0" y="0" width="2" height="2" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-top-margin" x="62" y="16" width="4" height="8" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-bottom-margin" x="62" y="104" width="4" height="8" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-left-margin" x="16" y="62" width="8" height="4" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-right-margin" x="104" y="62" width="8" height="4" fill="#ff00ff" opacity="0"/>
+
+  <!-- Dialog rounded body: subtle elevated dark surface + crisp border so popups never blend into app windows -->
+  <path id="topleft" d="M16,28 C16,21.373 21.373,16 28,16 L28,28 Z" class="ColorScheme-Background" fill="currentColor" opacity="0.99"/>
+  <path d="M16.5,28 C16.5,21.649 21.649,16.5 28,16.5" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-opacity="0.26" stroke-width="1"/>
+
+  <rect id="top" x="28" y="16" width="72" height="12" class="ColorScheme-Background" fill="currentColor" opacity="0.99"/>
+  <rect x="28" y="16" width="72" height="1" class="ColorScheme-Text" fill="currentColor" opacity="0.26"/>
+
+  <path id="topright" d="M100,16 C106.627,16 112,21.373 112,28 L100,28 Z" class="ColorScheme-Background" fill="currentColor" opacity="0.99"/>
+  <path d="M100,16.5 C106.351,16.5 111.5,21.649 111.5,28" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-opacity="0.26" stroke-width="1"/>
+
+  <rect id="left" x="16" y="28" width="12" height="72" class="ColorScheme-Background" fill="currentColor" opacity="0.99"/>
+  <rect x="16" y="28" width="1" height="72" class="ColorScheme-Text" fill="currentColor" opacity="0.26"/>
+
+  <rect id="center" x="28" y="28" width="72" height="72" class="ColorScheme-Background" fill="currentColor" opacity="0.99"/>
+
+  <rect id="right" x="100" y="28" width="12" height="72" class="ColorScheme-Background" fill="currentColor" opacity="0.99"/>
+  <rect x="111" y="28" width="1" height="72" class="ColorScheme-Text" fill="currentColor" opacity="0.26"/>
+
+  <path id="bottomleft" d="M28,112 C21.373,112 16,106.627 16,100 L28,100 Z" class="ColorScheme-Background" fill="currentColor" opacity="0.99"/>
+  <path d="M28,111.5 C21.649,111.5 16.5,106.351 16.5,100" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-opacity="0.26" stroke-width="1"/>
+
+  <rect id="bottom" x="28" y="100" width="72" height="12" class="ColorScheme-Background" fill="currentColor" opacity="0.99"/>
+  <rect x="28" y="111" width="72" height="1" class="ColorScheme-Text" fill="currentColor" opacity="0.26"/>
+
+  <path id="bottomright" d="M112,100 C112,106.627 106.627,112 100,112 L100,100 Z" class="ColorScheme-Background" fill="currentColor" opacity="0.99"/>
+  <path d="M111.5,100 C111.5,106.351 106.351,111.5 100,111.5" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-opacity="0.26" stroke-width="1"/>
+
+  <!-- Blur mask: strictly matches rounded dialog body -->
+  <path id="mask-topleft" d="M16,28 C16,21.373 21.373,16 28,16 L28,28 Z" fill="#000000"/>
+  <rect id="mask-top" x="28" y="16" width="72" height="12" fill="#000000"/>
+  <path id="mask-topright" d="M100,16 C106.627,16 112,21.373 112,28 L100,28 Z" fill="#000000"/>
+  <rect id="mask-left" x="16" y="28" width="12" height="72" fill="#000000"/>
+  <rect id="mask-center" x="28" y="28" width="72" height="72" fill="#000000"/>
+  <rect id="mask-right" x="100" y="28" width="12" height="72" fill="#000000"/>
+  <path id="mask-bottomleft" d="M28,112 C21.373,112 16,106.627 16,100 L28,100 Z" fill="#000000"/>
+  <rect id="mask-bottom" x="28" y="100" width="72" height="12" fill="#000000"/>
+  <path id="mask-bottomright" d="M112,100 C112,106.627 106.627,112 100,112 L100,100 Z" fill="#000000"/>
+</svg>

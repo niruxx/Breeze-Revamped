@@ -1,0 +1,17 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Veggero Author"
+            }
+        ],
+        "Category": "",
+        "Description": "Dark, adaptive Plasma 6 theme with rounded geometry and accent-tinted chrome",
+        "EnabledByDefault": true,
+        "Id": "VeggeroDark",
+        "License": "GPL-3.0-or-later",
+        "Name": "Veggero Dark",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

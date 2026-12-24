@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Veggero Author"
+            }
+        ],
+        "Description": "Dark, rounded Aurorae window decoration matching the Veggero Dark Plasma 6 theme",
+        "Id": "VeggeroDark",
+        "License": "GPL-3.0-or-later",
+        "Name": "Veggero Dark",
+        "Version": "1.0.0"
+    }
+}

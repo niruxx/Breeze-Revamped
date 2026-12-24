@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" shape-rendering="geometricPrecision">
+  <style id="current-color-scheme" type="text/css">
+    .ColorScheme-Highlight { color: #3b8bf6; }
+    .ColorScheme-Text { color: #e8ecf4; }
+  </style>
+
+  <!-- Hints -->
+  <rect id="hint-tile-center" x="0" y="0" width="2" height="2" fill="#ff00ff" opacity="0"/>
+
+  <!-- Hover item: soft rounded 8px pill -->
+  <path id="hover-topleft" d="M4,12 A8,8 0 0 1 12,4 V12 Z" class="ColorScheme-Highlight" fill="currentColor" opacity="0.18"/>
+  <rect id="hover-top" x="12" y="4" width="24" height="8" class="ColorScheme-Highlight" fill="currentColor" opacity="0.18"/>
+  <path id="hover-topright" d="M36,4 A8,8 0 0 1 44,12 H36 Z" class="ColorScheme-Highlight" fill="currentColor" opacity="0.18"/>
+  <rect id="hover-left" x="4" y="12" width="8" height="20" class="ColorScheme-Highlight" fill="currentColor" opacity="0.18"/>
+  <rect id="hover-center" x="12" y="12" width="24" height="20" class="ColorScheme-Highlight" fill="currentColor" opacity="0.18"/>
+  <rect id="hover-right" x="36" y="12" width="8" height="20" class="ColorScheme-Highlight" fill="currentColor" opacity="0.18"/>
+  <path id="hover-bottomleft" d="M12,40 A8,8 0 0 1 4,32 H12 Z" class="ColorScheme-Highlight" fill="currentColor" opacity="0.18"/>
+  <rect id="hover-bottom" x="12" y="32" width="24" height="8" class="ColorScheme-Highlight" fill="currentColor" opacity="0.18"/>
+  <path id="hover-bottomright" d="M44,32 A8,8 0 0 1 36,40 V32 Z" class="ColorScheme-Highlight" fill="currentColor" opacity="0.18"/>
+
+  <!-- Selected item: rounded 8px accent pill -->
+  <path id="selected-topleft" d="M4,56 A8,8 0 0 1 12,48 V56 Z" class="ColorScheme-Highlight" fill="currentColor" opacity="0.28"/>
+  <rect id="selected-top" x="12" y="48" width="24" height="8" class="ColorScheme-Highlight" fill="currentColor" opacity="0.28"/>
+  <path id="selected-topright" d="M36,48 A8,8 0 0 1 44,56 H36 Z" class="ColorScheme-Highlight" fill="currentColor" opacity="0.28"/>
+  <rect id="selected-left" x="4" y="56" width="8" height="20" class="ColorScheme-Highlight" fill="currentColor" opacity="0.28"/>
+  <rect id="selected-center" x="12" y="56" width="24" height="20" class="ColorScheme-Highlight" fill="currentColor" opacity="0.28"/>
+  <rect id="selected-right" x="36" y="56" width="8" height="20" class="ColorScheme-Highlight" fill="currentColor" opacity="0.28"/>
+  <path id="selected-bottomleft" d="M12,84 A8,8 0 0 1 4,76 H12 Z" class="ColorScheme-Highlight" fill="currentColor" opacity="0.28"/>
+  <rect id="selected-bottom" x="12" y="76" width="24" height="8" class="ColorScheme-Highlight" fill="currentColor" opacity="0.28"/>
+  <path id="selected-bottomright" d="M44,76 A8,8 0 0 1 36,84 V76 Z" class="ColorScheme-Highlight" fill="currentColor" opacity="0.28"/>
+</svg>

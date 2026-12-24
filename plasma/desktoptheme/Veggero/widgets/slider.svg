@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" shape-rendering="geometricPrecision">
+  <style id="current-color-scheme" type="text/css">
+    .ColorScheme-Highlight { color: #3b8bf6; }
+    .ColorScheme-Text { color: #1f252e; }
+    .ColorScheme-ViewBackground { color: #ffffff; }
+  </style>
+
+  <!-- Hints -->
+  <rect id="hint-tile-center" x="0" y="0" width="2" height="2" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-handle-size" x="0" y="0" width="16" height="16" fill="#ff00ff" opacity="0"/>
+
+  <!-- Complete 9-slice groove (unfilled track) -->
+  <path id="groove-topleft" d="M4,12 A2,2 0 0 1 6,10 V12 Z" fill="#c8d0dc"/>
+  <rect id="groove-top" x="6" y="10" width="20" height="2" fill="#c8d0dc"/>
+  <path id="groove-topright" d="M26,10 A2,2 0 0 1 28,12 H26 Z" fill="#c8d0dc"/>
+  <rect id="groove-left" x="4" y="12" width="2" height="2" fill="#c8d0dc"/>
+  <rect id="groove-center" x="6" y="12" width="20" height="2" fill="#c8d0dc"/>
+  <rect id="groove-right" x="26" y="12" width="2" height="2" fill="#c8d0dc"/>
+  <path id="groove-bottomleft" d="M6,16 A2,2 0 0 1 4,14 H6 Z" fill="#c8d0dc"/>
+  <rect id="groove-bottom" x="6" y="14" width="20" height="2" fill="#c8d0dc"/>
+  <path id="groove-bottomright" d="M28,14 A2,2 0 0 1 26,16 V14 Z" fill="#c8d0dc"/>
+
+  <!-- Complete 9-slice groove-highlight (filled track in coral-red #3b8bf6) -->
+  <path id="groove-highlight-topleft" d="M4,28 A2,2 0 0 1 6,26 V28 Z" fill="#3b8bf6"/>
+  <rect id="groove-highlight-top" x="6" y="26" width="20" height="2" fill="#3b8bf6"/>
+  <path id="groove-highlight-topright" d="M26,26 A2,2 0 0 1 28,28 H26 Z" fill="#3b8bf6"/>
+  <rect id="groove-highlight-left" x="4" y="28" width="2" height="2" fill="#3b8bf6"/>
+  <rect id="groove-highlight-center" x="6" y="28" width="20" height="2" fill="#3b8bf6"/>
+  <rect id="groove-highlight-right" x="26" y="28" width="2" height="2" fill="#3b8bf6"/>
+  <path id="groove-highlight-bottomleft" d="M6,32 A2,2 0 0 1 4,30 H6 Z" fill="#3b8bf6"/>
+  <rect id="groove-highlight-bottom" x="6" y="30" width="20" height="2" fill="#3b8bf6"/>
+  <path id="groove-highlight-bottomright" d="M28,30 A2,2 0 0 1 26,32 V30 Z" fill="#3b8bf6"/>
+
+  <!-- Clean white circular handle (16x16) -->
+  <g id="horizontal-slider-handle" transform="translate(46, 8)">
+    <circle cx="8" cy="9" r="7" fill="#1f252e" opacity="0.14"/>
+    <circle cx="8" cy="8" r="7" fill="#ffffff"/>
+    <circle cx="8" cy="8" r="6.75" fill="none" stroke="#1f252e" stroke-opacity="0.20" stroke-width="0.75"/>
+  </g>
+  <g id="horizontal-slider-hover" transform="translate(46, 30)">
+    <circle cx="8" cy="9" r="7.5" fill="#1f252e" opacity="0.18"/>
+    <circle cx="8" cy="8" r="7.5" fill="#ffffff"/>
+    <circle cx="8" cy="8" r="7.2" fill="none" stroke="#3b8bf6" stroke-opacity="0.85" stroke-width="1"/>
+  </g>
+  <g id="vertical-slider-handle" transform="translate(70, 8)">
+    <circle cx="8" cy="9" r="7" fill="#1f252e" opacity="0.14"/>
+    <circle cx="8" cy="8" r="7" fill="#ffffff"/>
+    <circle cx="8" cy="8" r="6.75" fill="none" stroke="#1f252e" stroke-opacity="0.20" stroke-width="0.75"/>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <style id="current-color-scheme" type="text/css">
+    .ColorScheme-ViewBackground { color: #181b22; }
+    .ColorScheme-Text { color: #e8ecf4; }
+  </style>
+  <rect id="hint-tile-center" x="0" y="0" width="2" height="2" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-top-margin" x="30" y="4" width="4" height="6" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-bottom-margin" x="30" y="54" width="4" height="6" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-left-margin" x="4" y="30" width="6" height="4" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-right-margin" x="54" y="30" width="6" height="4" fill="#ff00ff" opacity="0"/>
+
+  <path id="topleft" d="M4,12 A8,8 0 0 1 12,4 V12 Z" class="ColorScheme-ViewBackground" fill="currentColor" opacity="0.97"/>
+  <rect id="top" x="12" y="4" width="40" height="8" class="ColorScheme-ViewBackground" fill="currentColor" opacity="0.97"/>
+  <path id="topright" d="M52,4 A8,8 0 0 1 60,12 H52 Z" class="ColorScheme-ViewBackground" fill="currentColor" opacity="0.97"/>
+  <rect id="left" x="4" y="12" width="8" height="40" class="ColorScheme-ViewBackground" fill="currentColor" opacity="0.97"/>
+  <rect id="center" x="12" y="12" width="40" height="40" class="ColorScheme-ViewBackground" fill="currentColor" opacity="0.97"/>
+  <rect id="right" x="52" y="12" width="8" height="40" class="ColorScheme-ViewBackground" fill="currentColor" opacity="0.97"/>
+  <path id="bottomleft" d="M12,60 A8,8 0 0 1 4,52 H12 Z" class="ColorScheme-ViewBackground" fill="currentColor" opacity="0.97"/>
+  <rect id="bottom" x="12" y="52" width="40" height="8" class="ColorScheme-ViewBackground" fill="currentColor" opacity="0.97"/>
+  <path id="bottomright" d="M60,52 A8,8 0 0 1 52,60 V52 Z" class="ColorScheme-ViewBackground" fill="currentColor" opacity="0.97"/>
+
+  <!-- Blur mask: strictly matches rounded tooltip corners -->
+  <path id="mask-topleft" d="M4,12 A8,8 0 0 1 12,4 V12 Z" fill="#000000"/>
+  <rect id="mask-top" x="12" y="4" width="40" height="8" fill="#000000"/>
+  <path id="mask-topright" d="M52,4 A8,8 0 0 1 60,12 H52 Z" fill="#000000"/>
+  <rect id="mask-left" x="4" y="12" width="8" height="40" fill="#000000"/>
+  <rect id="mask-center" x="12" y="12" width="40" height="40" fill="#000000"/>
+  <rect id="mask-right" x="52" y="12" width="8" height="40" fill="#000000"/>
+  <path id="mask-bottomleft" d="M12,60 A8,8 0 0 1 4,52 H12 Z" fill="#000000"/>
+  <rect id="mask-bottom" x="12" y="52" width="40" height="8" fill="#000000"/>
+  <path id="mask-bottomright" d="M60,52 A8,8 0 0 1 52,60 V52 Z" fill="#000000"/>
+</svg>

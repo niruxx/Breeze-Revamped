@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" shape-rendering="geometricPrecision">
+  <!-- Minimal Veggero Dark Kvantum SVG skeleton -->
+  <rect id="common-normal" x="4" y="4" width="24" height="24" rx="8" fill="#1e222b" stroke="#353b4a" stroke-width="1"/>
+  <rect id="button-normal" x="36" y="4" width="24" height="24" rx="8" fill="#262b35" stroke="#353b4a" stroke-width="1"/>
+  <rect id="button-focused" x="68" y="4" width="24" height="24" rx="8" fill="#24344d" stroke="#3b8bf6" stroke-width="1"/>
+  <rect id="button-pressed" x="100" y="4" width="24" height="24" rx="8" fill="#3b8bf6"/>
+  <rect id="menu-normal" x="4" y="36" width="24" height="24" rx="10" fill="#1e222b" stroke="#353b4a" stroke-width="1"/>
+  <rect id="menuitem-toggled" x="36" y="36" width="24" height="24" rx="8" fill="#3b8bf6"/>
+  <rect id="slider-normal" x="4" y="68" width="24" height="5" rx="2.5" fill="#353b4a"/>
+  <rect id="slider-pressed" x="36" y="68" width="24" height="5" rx="2.5" fill="#e84855"/>
+  <circle id="slidercursor-normal" cx="76" cy="70" r="7" fill="#f8fafc" stroke="#353b4a" stroke-width="1"/>
+</svg>

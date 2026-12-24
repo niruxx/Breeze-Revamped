@@ -1,0 +1,15 @@
+[kdeglobals][General]
+ColorScheme=VeggeroDark
+
+[plasmarc][Theme]
+name=VeggeroDark
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__VeggeroDark
+BorderSize=Tiny
+BorderSizeAuto=false
+TitleAlignment=AlignHCenter
+
+[kcminputrc][Mouse]
+cursorTheme=VeggeroCursor

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Veggero Dark
+Comment=Dark, rounded Aurorae window decoration matching the Veggero Dark Plasma 6 theme
+Encoding=UTF-8
+Type=Service
+X-KDE-ServiceTypes=KWin/Aurorae
+X-KDE-PluginInfo-Author=Veggero Author
+X-KDE-PluginInfo-Name=VeggeroDark
+X-KDE-PluginInfo-Version=1.0.0
+X-KDE-PluginInfo-License=GPL-3.0-or-later
+X-KDE-PluginInfo-EnabledByDefault=true
