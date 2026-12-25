@@ -1,6 +1,6 @@
 # Maintainer: niruxxdaboi
 pkgname=breeze_revamped-kde-theme
-pkgver=1.4.2
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="Breeze Revamped light and dark themes for KDE Plasma 6"
 arch=('x86_64' 'aarch64')

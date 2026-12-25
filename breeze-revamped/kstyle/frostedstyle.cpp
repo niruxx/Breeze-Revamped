@@ -122,8 +122,8 @@ void drawQuickRow(QPainter *painter, const QStyleOption *option)
     if (!selected && !(option->state & QStyle::State_MouseOver)) {
         return;
     }
-    QColor fill = option->palette.color(selected ? QPalette::Highlight : QPalette::WindowText);
-    fill.setAlphaF(selected ? 1.0 : 0.06);
+    QColor fill = option->palette.color(QPalette::Highlight);
+    fill.setAlphaF(selected ? 1.0 : 0.15);
     painter->save();
     painter->setRenderHint(QPainter::Antialiasing);
     painter->setPen(Qt::NoPen);
@@ -247,10 +247,10 @@ static const QWidget *addressBar(const QWidget *widget)
 }
 
 /** A pane of glass, faintly tinted with the accent. */
-static void drawGlass(QPainter *painter, const QStyleOption *option, bool focused)
+static void drawGlass(QPainter *painter, const QStyleOption *option, bool focused, int radius = AddressRadius)
 {
     const auto tint = [option](qreal alpha) {
-        QColor colour = option->palette.color(QPalette::Highlight);
+        QColor colour = option->palette.color(QPalette::Active, QPalette::Highlight);
         colour.setAlphaF(alpha);
         return colour;
     };
@@ -262,7 +262,7 @@ static void drawGlass(QPainter *painter, const QStyleOption *option, bool focuse
     painter->setRenderHint(QPainter::Antialiasing);
     painter->setPen(QPen(tint(focused ? 0.7 : 0.16), 1));
     painter->setBrush(glass);
-    painter->drawRoundedRect(rect, AddressRadius, AddressRadius);
+    painter->drawRoundedRect(rect, radius, radius);
     painter->restore();
 }
 
@@ -379,6 +379,14 @@ void FrostedStyle::drawComplexControl(ComplexControl control, const QStyleOption
 
 void FrostedStyle::drawPrimitive(PrimitiveElement element, const QStyleOption *option, QPainter *painter, const QWidget *widget) const
 {
+    if (element == PE_PanelLineEdit && !widget) {
+        // Text fields in QtQuick apps, for which Union paints nothing
+        painter->save();
+        painter->setOpacity(painter->opacity() * (option->state & State_Enabled ? 1.0 : 0.5));
+        drawGlass(painter, option, option->state & State_HasFocus, RowRadius);
+        painter->restore();
+        return;
+    }
     if (element == PE_PanelLineEdit || element == PE_FrameLineEdit) {
         if (const QWidget *bar = addressBar(widget)) {
             // Nothing for the text field inside it, nor for the frame of what was just painted

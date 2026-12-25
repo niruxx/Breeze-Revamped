@@ -5,8 +5,8 @@ itemdelegate, checkdelegate, radiodelegate, switchdelegate, swipedelegate, itemv
     border-radius: var(--row-radius);
 
     &:hovered, &:active-focus {
-        border: 1px solid transparent;
-        background-color: var(--field-color);
+        border: 1px solid var(--accent-soft-edge-color);
+        background-color: var(--accent-soft-color);
         outline: none;
     }
     &:pressed, &:highlighted {
@@ -71,9 +71,10 @@ toolbar toolbutton, toolbar.header toolbutton {
 }
 
 /* --- Fields: recessed rather than outlined ------------------------------ */
-textfield, textarea, spinbox, searchfield {
-    background-color: var(--field-color);
-    border: 1px solid var(--hairline-color);
+textfield, textarea, spinbox, searchfield, combobox {
+    background-color: var(--well-color);
+    border: 1px solid var(--well-edge-color);
+    border-radius: 9px;
     &:hovered { border: 1px solid var(--accent-soft-edge-color); }
     &:active-focus { border: 1px solid var(--highlight-color); }
 }
@@ -85,6 +86,26 @@ toolbar textfield, toolbar searchfield {
     border: 1px solid var(--glass-edge-color);
     &:hovered { border: 1px solid var(--accent-soft-edge-color); }
     &:active-focus { border: 1px solid var(--highlight-color); }
+}
+
+/* --- Buttons: neutral glaze --------------------------------------------- */
+button, roundbutton, delaybutton {
+    background-color: var(--glaze-color);
+    border: 1px solid var(--glaze-edge-color);
+    border-radius: 9px;
+    &:hovered { background-color: var(--glaze-hover-color); border: 1px solid var(--glaze-hover-edge-color); }
+    &:pressed, &:checked { background-color: var(--accent-soft-color); border: 1px solid var(--accent-soft-edge-color); }
+}
+
+button:disabled, roundbutton:disabled, delaybutton:disabled, combobox:disabled, textfield:disabled, textarea:disabled, spinbox:disabled, searchfield:disabled {
+    background-color: modify-color(var(--window-text-color) set-alpha 0.02);
+    border: 1px solid modify-color(var(--window-text-color) set-alpha 0.07);
+}
+button.flat, roundbutton.flat, combobox.flat {
+    background-color: transparent;
+    border: 1px solid transparent;
+    &:hovered { background-color: var(--glaze-color); border: 1px solid var(--glaze-edge-color); }
+    &:pressed, &:checked { background-color: var(--accent-soft-color); border: 1px solid var(--accent-soft-edge-color); }
 }
 
 /* --- Sliders, progress, switches ---------------------------------------- */
@@ -166,8 +187,8 @@ menuitem {
     padding-left: 10px;
     padding-right: 10px;
     &:hovered, &.with-submenu:highlighted {
-        background-color: var(--accent-soft-color);
-        border: 1px solid transparent;
+        background-color: var(--glaze-hover-color);
+        border: 1px solid var(--glaze-hover-edge-color);
     }
     &:pressed, &.with-submenu:pressed {
         background-color: var(--highlight-color);

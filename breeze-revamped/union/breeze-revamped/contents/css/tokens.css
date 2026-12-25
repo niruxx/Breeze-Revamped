@@ -12,6 +12,14 @@
     --field-color: modify-color(var(--window-text-color) set-alpha 0.05);
     --glass-color: modify-color(var(--highlight-color) set-alpha 0.07);
     --glass-edge-color: modify-color(var(--highlight-color) set-alpha 0.14);
+    /* Wells hold input: one step deeper than the page, tinted with the accent */
+    --well-color: modify-color(var(--highlight-color) set-alpha 0.08);
+    --well-edge-color: modify-color(var(--window-text-color) set-alpha 0.09);
+    /* Glaze is what you press: neutral for actions, accent for things you select */
+    --glaze-color: modify-color(var(--window-text-color) set-alpha 0.05);
+    --glaze-edge-color: modify-color(var(--window-text-color) set-alpha 0.13);
+    --glaze-hover-color: modify-color(var(--window-text-color) set-alpha 0.11);
+    --glaze-hover-edge-color: modify-color(var(--window-text-color) set-alpha 0.30);
     --accent-edge-color: mix(var(--highlight-color), var(--highlight-text-color), 0.16);
     --accent-soft-color: modify-color(var(--highlight-color) set-alpha 0.15);
     --accent-soft-edge-color: modify-color(var(--highlight-color) set-alpha 0.45);
