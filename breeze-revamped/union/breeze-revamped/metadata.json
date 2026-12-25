@@ -1,0 +1,9 @@
+{
+    "input-type": "css",
+    "input-version": 1,
+    "name": "Breeze Revamped",
+    "description": "Soft fields and solid accent selections. Builds on Breeze (Union).",
+    "version": "1.0",
+    "license": "BSD-2-Clause",
+    "authors": ["niruxxdaboi", "Arjen Hiemstra", "Akseli Lahtinen"]
+}

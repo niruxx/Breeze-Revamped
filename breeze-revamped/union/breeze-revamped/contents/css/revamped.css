@@ -1,0 +1,226 @@
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+/* --- Rows: solid accent pill when selected, soft wash on hover --------- */
+itemdelegate, checkdelegate, radiodelegate, switchdelegate, swipedelegate, itemviewitem {
+    border-radius: var(--row-radius);
+
+    &:hovered, &:active-focus {
+        border: 1px solid transparent;
+        background-color: var(--field-color);
+        outline: none;
+    }
+    &:pressed, &:highlighted {
+        border: 1px solid var(--accent-edge-color);
+        background-color: var(--highlight-color);
+        color: var(--highlight-text-color);
+    }
+}
+
+/* Stock rows keep all their spacing above the highlight, which leaves it thin
+ * and off balance. Split it evenly so the pill nearly fills the row. */
+itemdelegate, checkdelegate, radiodelegate, switchdelegate, swipedelegate {
+    padding-top: 7px;
+    padding-bottom: 7px;
+    inset-top: 2px;
+    inset-bottom: 2px;
+
+    &.last-in-list {
+        padding-bottom: 7px;
+        inset-bottom: 2px;
+    }
+    &.inside-list.hover-enabled {
+        &:hovered, &:active-focus, &:pressed, &:highlighted {
+            inset-top: 2px;
+            inset-bottom: 2px;
+            border-radius: var(--row-radius);
+            &.last-in-list { padding-bottom: 7px; inset-bottom: 2px; }
+        }
+    }
+}
+
+/* Dolphin's icon view. With the Breeze Revamped application style, selections
+ * are painted by kstyle/; this is what plain Union shows. Dolphin always draws
+ * the selected caption in the highlighted-text colour, so it cannot be pale. */
+graphicsview itemviewitem {
+    &:hovered {
+        background-color: var(--accent-soft-color);
+        border: 1px solid transparent;
+    }
+    &:highlighted {
+        background-color: modify-color(var(--highlight-color) set-alpha 0.80);
+        border: 1px solid var(--highlight-color);
+    }
+}
+graphicsview focusframe {
+    border: 1px solid var(--accent-soft-edge-color);
+    border-radius: var(--row-radius);
+    &:highlighted { border: 1px solid var(--accent-soft-edge-color); }
+}
+
+/* --- Header ------------------------------------------------------------- */
+menubar { background-color: transparent; .inactive & { background-color: transparent; } }
+toolbar {
+    height: 56px;
+    padding: 6px 10px;
+}
+toolbar toolbutton, toolbar.header toolbutton {
+    background-color: transparent;
+    border: 1px solid transparent;
+    &:hovered { background-color: var(--field-color); border: 1px solid var(--hairline-color); }
+    &:pressed, &:checked { background-color: var(--accent-soft-color); border: 1px solid var(--accent-soft-edge-color); }
+}
+
+/* --- Fields: recessed rather than outlined ------------------------------ */
+textfield, textarea, spinbox, searchfield {
+    background-color: var(--field-color);
+    border: 1px solid var(--hairline-color);
+    &:hovered { border: 1px solid var(--accent-soft-edge-color); }
+    &:active-focus { border: 1px solid var(--highlight-color); }
+}
+toolbar textfield, toolbar searchfield {
+    /* Glass: a faint wash of the accent, with an edge that barely shows */
+    border-radius: 11px;
+    height: 40px;
+    background-color: var(--glass-color);
+    border: 1px solid var(--glass-edge-color);
+    &:hovered { border: 1px solid var(--accent-soft-edge-color); }
+    &:active-focus { border: 1px solid var(--highlight-color); }
+}
+
+/* --- Sliders, progress, switches ---------------------------------------- */
+slider, rangeslider, progressbar {
+    border-radius: 4px;
+    background-color: var(--field-color);
+    border: 1px solid var(--hairline-color);
+    & > fill, & > track, & > chunk {
+        border-radius: 4px;
+        background-color: var(--highlight-color);
+        border: 1px solid var(--accent-edge-color);
+    }
+}
+slider.horizontal, rangeslider.horizontal, progressbar.horizontal { height: 8px; }
+slider.vertical, rangeslider.vertical, progressbar.vertical { width: 8px; }
+slider > handle, rangeslider > handle {
+    background-color: rgb(255, 255, 255);
+    border: 1px solid var(--hairline-color);
+    box-shadow: 0px 1px 5px 0px rgba(11, 18, 38, 0.28);
+}
+slider:pressed > handle, rangeslider > handle:pressed { background-color: rgb(255, 255, 255); }
+
+switch, switchdelegate {
+    & > indicator {
+        width: 42px;
+        height: 22px;
+        border-radius: 11px;
+        background-color: var(--field-color);
+        border: 1px solid var(--hairline-color);
+        & > handle {
+            width: 16px;
+            height: 16px;
+            margin: 3px;
+            border-radius: 8px;
+            background-color: rgb(255, 255, 255);
+            border: 1px solid var(--hairline-color);
+        }
+    }
+    &:checked > indicator {
+        background-color: var(--highlight-color);
+        border: 1px solid var(--accent-edge-color);
+    }
+}
+
+/* --- Check marks and radios: solid accent, white glyph ------------------ */
+checkbox, radiobutton { spacing: 8px; }
+checkbox, checkdelegate, menuitem, radiobutton, radiodelegate {
+    & > indicator {
+        background-color: var(--field-color);
+        border: 1px solid var(--hairline-color);
+        border-radius: 5px;
+    }
+    &:checked > indicator {
+        background-color: var(--highlight-color);
+        border: 1px solid var(--accent-edge-color);
+    }
+}
+checkbox, checkdelegate, menuitem {
+    &:checked > indicator { background-image: url("images/checkmark.svg") mask var(--highlight-text-color); }
+    &.indeterminate > indicator { background-image: url("images/indeterminate.svg") mask var(--highlight-text-color); }
+}
+radiobutton, radiodelegate, menuitem.exclusive {
+    & > indicator { border-radius: 8px; }
+    &:checked > indicator { background-image: url("images/radio.svg") mask var(--highlight-text-color); }
+}
+
+/* --- Menus -------------------------------------------------------------- */
+menu, popup {
+    border-radius: var(--popup-radius);
+    background-color: var(--view-background-color);
+    border: 1px solid var(--hairline-color);
+}
+/* QWidget menus get their panel, separators and shadow from kstyle/. */
+menu { padding: 5px; }
+menuitem {
+    height: 34px;
+    spacing: 8px;
+    padding: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+    &:hovered, &.with-submenu:highlighted {
+        background-color: var(--accent-soft-color);
+        border: 1px solid transparent;
+    }
+    &:pressed, &.with-submenu:pressed {
+        background-color: var(--highlight-color);
+        border: 1px solid var(--accent-edge-color);
+    }
+}
+menuseparator { background-color: var(--hairline-color); inset: 4px; inset-left: 10px; inset-right: 10px; }
+
+/* --- Tabs: folder tabs, without the accent stripe ------- */
+tabbar, tabbar.immutable { background-color: transparent; }
+/* .immutable tabs (fixed ones, as in dialogs) have their own stock rules. */
+tabbutton, tabbutton.immutable {
+    background-color: transparent;
+    border: none;
+    height: 34px;
+    padding-left: 14px;
+    padding-right: 14px;
+    /* The line under the strip belongs to the tab bar. */
+    &[direction="top"], &[direction="bottom"], &[direction="left"], &[direction="right"] { border: none; }
+    &:hovered { background-color: var(--field-color); }
+    &:checked, &:highlighted {
+        background-color: var(--window-background-color);
+        color: var(--window-text-color);
+        &[direction="top"] {
+            border: 1px solid var(--hairline-color);
+            border-bottom: 1px solid var(--window-background-color);
+            border-top-left-radius: 9px;
+            border-top-right-radius: 9px;
+        }
+        &[direction="bottom"] {
+            border: 1px solid var(--hairline-color);
+            border-top: 1px solid var(--window-background-color);
+            border-bottom-left-radius: 9px;
+            border-bottom-right-radius: 9px;
+        }
+        &[direction="left"] {
+            border: 1px solid var(--hairline-color);
+            border-right: 1px solid var(--window-background-color);
+            border-top-left-radius: 9px;
+            border-bottom-left-radius: 9px;
+        }
+        &[direction="right"] {
+            border: 1px solid var(--hairline-color);
+            border-left: 1px solid var(--window-background-color);
+            border-top-right-radius: 9px;
+            border-bottom-right-radius: 9px;
+        }
+    }
+}
+
+/* --- Scrollbars: floating pill, no gutter line -------------------------- */
+scrollbar {
+    &.horizontal { border-top: none; }
+    &.vertical { border-left: none; }
+}
+statusbar { background-color: transparent; border-top: none; }

@@ -1,4 +1,0 @@
-[Icon Theme]
-Name=Veggero Cursor
-Comment=Clean Adwaita-inspired cursor theme for Veggero (inherits Adwaita with breeze_cursors fallback)
-Inherits=Adwaita,breeze_cursors

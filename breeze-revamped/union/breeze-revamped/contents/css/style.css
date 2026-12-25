@@ -1,0 +1,20 @@
+/* SPDX-License-Identifier: BSD-2-Clause
+ * css/breeze/ is an unmodified copy of Union 6.8.4's Breeze style, so this
+ * theme keeps working if upstream reorganises its files. Edit tokens.css and
+ * revamped.css instead. */
+@import "breeze/variables.css";
+@import "tokens.css";
+@import "breeze/defaults.css";
+@import "breeze/button.css";
+@import "breeze/tabs.css";
+@import "breeze/delegate.css";
+@import "breeze/text.css";
+@import "breeze/check.css";
+@import "breeze/popup.css";
+@import "breeze/application.css";
+@import "breeze/bars.css";
+@import "breeze/kirigami.css";
+@import "breeze/tables.css";
+@import "breeze/calendar.css";
+@import "breeze/widgets.css";
+@import "revamped.css";

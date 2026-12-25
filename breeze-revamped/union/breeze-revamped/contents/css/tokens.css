@@ -1,0 +1,18 @@
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+/* Union resolves variables while parsing, so these must load after Breeze's
+ * variables.css and before any file that uses them. */
+:root {
+    --corner-radius: 8px;
+    --row-radius: 9px;
+    --popup-radius: 11px;
+    --highlight-hover-color: modify-color(var(--highlight-color) set-alpha 0.15);
+
+    --hairline-color: modify-color(var(--window-text-color) set-alpha 0.13);
+    --field-color: modify-color(var(--window-text-color) set-alpha 0.05);
+    --glass-color: modify-color(var(--highlight-color) set-alpha 0.07);
+    --glass-edge-color: modify-color(var(--highlight-color) set-alpha 0.14);
+    --accent-edge-color: mix(var(--highlight-color), var(--highlight-text-color), 0.16);
+    --accent-soft-color: modify-color(var(--highlight-color) set-alpha 0.15);
+    --accent-soft-edge-color: modify-color(var(--highlight-color) set-alpha 0.45);
+}

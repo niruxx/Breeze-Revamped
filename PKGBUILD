@@ -1,43 +1,28 @@
-# Maintainer: Veggero Author
-pkgname=veggero-kde-theme
-pkgver=1.0.0
+# Maintainer: niruxxdaboi
+pkgname=breeze_revamped-kde-theme
+pkgver=1.4.2
 pkgrel=1
-pkgdesc="Light and dark adaptive KDE Plasma 6 theme suite (Global Theme, Color Schemes, Plasma Style, Aurorae, Cursor)"
-arch=('any')
-url="https://github.com/example/veggero-kde-theme"
-license=('GPL-3.0-or-later')
-depends=('plasma-desktop')
+pkgdesc="Breeze Revamped light and dark themes for KDE Plasma 6"
+arch=('x86_64' 'aarch64')
+license=('GPL-3.0-or-later' 'BSD-2-Clause')
+depends=('plasma-desktop' 'aurorae' 'qt6-base' 'kwindowsystem')
+makedepends=('cmake' 'python')
 optdepends=(
-    'adwaita-cursors: for the Veggero Cursor Adwaita base theme'
-    'kwin-effect-rounded-corners-git: for smooth rounded bottom window corners'
+    'union: application controls'
+    'kwin-effect-rounded-corners-git: rounded bottom window corners'
 )
+options=('!debug')
 source=()
-sha256sums=()
+
+build() {
+    source "$startdir/theme-files.sh"
+    rm -rf "$srcdir/stage"
+    mkdir -p "$srcdir/stage"
+    br_stage "$startdir" "$srcdir/stage"
+}
 
 package() {
-    local srcdir_root="${startdir}"
-
-    # Color schemes
-    install -d "$pkgdir/usr/share/color-schemes"
-    install -m644 "$srcdir_root/color-schemes/Veggero.colors" "$pkgdir/usr/share/color-schemes/"
-    install -m644 "$srcdir_root/color-schemes/VeggeroDark.colors" "$pkgdir/usr/share/color-schemes/"
-
-    # Plasma 6 Desktop Styles
-    install -d "$pkgdir/usr/share/plasma/desktoptheme"
-    cp -r "$srcdir_root/plasma/desktoptheme/Veggero" "$pkgdir/usr/share/plasma/desktoptheme/"
-    cp -r "$srcdir_root/plasma/desktoptheme/VeggeroDark" "$pkgdir/usr/share/plasma/desktoptheme/"
-
-    # Plasma 6 Global Themes (Look and Feel)
-    install -d "$pkgdir/usr/share/plasma/look-and-feel"
-    cp -r "$srcdir_root/plasma/look-and-feel/Veggero" "$pkgdir/usr/share/plasma/look-and-feel/"
-    cp -r "$srcdir_root/plasma/look-and-feel/VeggeroDark" "$pkgdir/usr/share/plasma/look-and-feel/"
-
-    # Aurorae Window Decorations
-    install -d "$pkgdir/usr/share/aurorae/themes"
-    cp -r "$srcdir_root/aurorae/themes/Veggero" "$pkgdir/usr/share/aurorae/themes/"
-    cp -r "$srcdir_root/aurorae/themes/VeggeroDark" "$pkgdir/usr/share/aurorae/themes/"
-
-    # Cursor Theme (Adwaita-inspired)
-    install -d "$pkgdir/usr/share/icons"
-    cp -r "$srcdir_root/icons/VeggeroCursor" "$pkgdir/usr/share/icons/"
+    install -d "$pkgdir/usr/share"
+    cp -r "$srcdir/stage/share/." "$pkgdir/usr/share/"
+    install -Dm755 "$srcdir/stage/styles/breezerevamped.so" "$pkgdir/usr/lib/qt6/plugins/styles/breezerevamped.so"
 }
