@@ -193,7 +193,7 @@ def surface(f, alpha, r, margins, pad=22, strength=.34, thick=False, colour=VIEW
     frame(s, "mask", r, [("#000000", 1, 0, None)])
     shadow(s, "shadow", r, pad, strength); s.margins("shadow", pad, pad, pad, pad); s.margins("shadow", pad, pad, pad, pad, "inset")
     if thick:
-        s.hint("thick-center", 4, 4); s.margins("thick", 8, 8, 8, 8)
+        s.hint("thick-center", 4, 4); s.margins("thick", 8, 1, 8, 1)  # the sides widen tray highlights, which would cover the next icon
     s.write(f)
 
 def heading(f):
