@@ -10,15 +10,18 @@ ID = "BreezeRevamped"
 
 # ---- Design tokens -------------------------------------------------------
 R_WINDOW, R_CONTROL, R_TAB = 11, 8, 9
+R_BUTTON = 2       # panel buttons: square to the eye, but clear of the floating panel's round corners
+SOFT = .68         # opacity of accent highlights, so that they do not overpower the icons on top
 SCHEMES = {
     "Light": dict(view="250,251,254", view2="243,245,250", window="250,251,254", header="250,251,254",
                   button="255,255,255", text="20,28,43", muted="86,99,127", tip="250,251,254",
                   accent="60,135,228", accent2="107,164,238", link="38,108,204", visited="124,92,191",
                   neg="218,58,76", neu="196,112,20", pos="28,140,82", sep="201,204,214"),
-    "Dark": dict(view="26,30,40", view2="32,37,49", window="26,30,40", header="26,30,40",
-                 button="48,55,72", text="236,240,248", muted="156,168,192", tip="26,30,40",
-                 accent="74,146,236", accent2="112,170,242", link="112,170,242", visited="171,146,226",
-                 neg="238,92,106", neu="238,164,72", pos="72,190,126", sep="64,71,90"),
+    "Dark": dict(view="18,19,22", view2="26,28,32", window="18,19,22", header="18,19,22",
+                 button="40,42,48", text="240,242,248", muted="156,162,176", tip="18,19,22",
+                 accent="60,135,228", accent2="107,164,238", link="112,170,242", visited="171,146,226",
+                 active="112,170,242",  # accent text, lightened to read well on black
+                 neg="238,92,106", neu="238,164,72", pos="72,190,126", sep="56,59,67"),
 }
 STYLE = """<style id="current-color-scheme" type="text/css">
 .ColorScheme-Text{color:#141c2b;stop-color:#141c2b;}
@@ -113,21 +116,49 @@ def frame(s, prefix, r, layers, m=None, mid=8, square=(), shade=False):
         s.add(group(p + side, "".join(out)))
     return m
 
-def pill(s, prefix, dx, dy, r, fills, edge):
-    """Nine-patch rounded tile set in from its cell by dx and dy: (colour, opacity) fills and a 1px edge."""
-    mx, my, mid = dx + r, dy + r, 8; w, h = 2 * mx + mid, 2 * my + mid; x0 = s.slot(w, h)
+def sheen(s, y0, y1, a, b):
+    """Vertical gradient between two signed strengths: above 0 lightens, below 0 darkens."""
+    g = f"sheen{len(s.defs)}"; stop = lambda o, v: f'<stop offset="{n(o)}" stop-color="{"#ffffff" if v > 0 else "#000000"}" stop-opacity="{n(abs(v))}"/>'
+    k = a / (a - b) if a > 0 > b else None
+    mid = stop(k, 1e-9) + stop(k, -1e-9) if k else ""       # swap white for black where both are clear
+    s.defs.append(f'<linearGradient id="{g}" gradientUnits="userSpaceOnUse" x1="0" y1="{n(y0)}" x2="0" y2="{n(y1)}">{stop(0, a)}{mid}{stop(1, b)}</linearGradient>')
+    return f"url(#{g})"
+
+def pill(s, prefix, dx, dy, r, fills, edge=None, solid=False, bar=None, m=None):
+    """Nine-patch rounded tile set in from its cell by dx and dy: (colour, opacity) fills and a 1px edge.
+    `solid` adds the soft top-to-bottom shading of accent buttons. `bar` = (side, colour, opacity)
+    draws the short running-app line on that side. `m` is the size
+    of the unstretched corner cells, at least r. Needs hint-stretch-borders on the sheet."""
+    m = m or r; mx, my, mid = dx + m, dy + m, 30; w, h = 2 * mx + mid, 2 * my + mid; x0 = s.slot(w, h)
     xs, ws, ys, hs = (x0, x0 + mx, x0 + mx + mid), (mx, mid, mx), (0, my, my + mid), (my, mid, my)
+    # Shading runs over the whole button; the middle row is the one that stretches
+    rows = [list(fills) for _ in range(3)]
+    if solid:
+        for row, (y0, y1, a, b) in zip(rows, ((dy, my, .08, .045), (my, my + mid, .045, -.035), (my + mid, h - dy, -.035, -.07))):
+            row.append((sheen(s, y0, y1, a, b), 1))
     for i, side in enumerate(SIDES):
-        cx, cy = i % 3, i // 3; X, Y, W, H = xs[cx], ys[cy], ws[cx], hs[cy]
+        cx, cy = i % 3, i // 3; X, Y, W, H = xs[cx], ys[cy], ws[cx], hs[cy]; fs = rows[cy]
         b = rect(X, Y, W, H, "#000000", .001)
-        if side == "center": b += "".join(rect(X, Y, W, H, *f) for f in fills)
+        if side == "center": b += "".join(rect(X, Y, W, H, *f) for f in fs)
         elif side in ("top", "bottom"):
-            b += "".join(rect(X, Y + (dy if cy == 0 else 0), W, r, *f) for f in fills) + rect(X, dy if cy == 0 else h - dy - 1, W, 1, *edge)
+            b += "".join(rect(X, Y + (dy if cy == 0 else 0), W, m, *f) for f in fs)
+            if edge: b += rect(X, dy if cy == 0 else h - dy - 1, W, 1, *edge)
         elif side in ("left", "right"):
-            b += "".join(rect(X + (dx if cx == 0 else 0), Y, r, H, *f) for f in fills) + rect(x0 + dx if cx == 0 else x0 + w - dx - 1, Y, 1, H, *edge)
+            b += "".join(rect(X + (dx if cx == 0 else 0), Y, m, H, *f) for f in fs)
+            if edge: b += rect(x0 + dx if cx == 0 else x0 + w - dx - 1, Y, 1, H, *edge)
         else:
-            q = (xs[1] if cx == 0 else xs[2], ys[1] if cy == 0 else ys[2], cx - 1, cy - 1)
-            b += "".join(path(corner(*q, 0, r), *f) for f in fills) + path(corner(*q, r - 1, r), *edge)
+            qx, qy = cx - 1, cy - 1; ix, iy = xs[1] if cx == 0 else xs[2], ys[1] if cy == 0 else ys[2]
+            ox, oy = ix + qx * m, iy + qy * m                       # the tile's outer corner
+            d = (f"M{n(ix)},{n(iy)} L{n(ox)},{n(iy)} L{n(ox)},{n(oy - qy * r)} A{n(r)},{n(r)} 0 0 {1 if qx * qy > 0 else 0} "
+                 f"{n(ox - qx * r)},{n(oy)} L{n(ix)},{n(oy)} Z")
+            b += "".join(path(d, *f) for f in fs)
+            if edge:
+                b += path(corner(ox - qx * r, oy - qy * r, qx, qy, r - 1, r), *edge)
+                if m > r: b += rect(min(ix, ox - qx * r), oy if cy == 0 else oy - 1, m - r, 1, *edge) + rect(ox if cx == 0 else ox - 1, min(iy, oy - qy * r), 1, m - r, *edge)
+        if bar and side == bar[0]:
+            L, T, gap = 13, 3, 2
+            if side in ("top", "bottom"): b += rect(X + (W - L) / 2, gap if side == "top" else h - gap - T, L, T, *bar[1:], rx=T / 2)
+            else: b += rect(x0 + gap if side == "left" else x0 + w - gap - T, Y + (H - L) / 2, T, L, *bar[1:], rx=T / 2)
         s.add(group(f"{prefix}-{side}", b))
 
 def shadow(s, prefix, r, pad, strength, hole=True, fill=None, dy=0):
@@ -155,9 +186,9 @@ def shadow(s, prefix, r, pad, strength, hole=True, fill=None, dy=0):
         s.add(group(f"{prefix}-{side}", "".join(out)))
 
 # ---- Plasma Style --------------------------------------------------------
-def surface(f, alpha, r, margins, pad=22, strength=.34, thick=False, colour=VIEW):
+def surface(f, alpha, r, margins, pad=22, strength=.34, thick=False, colour=VIEW, rim=((TEXT, .10, 0, 1), ("#ffffff", .14, 1, 2)), tint=0):
     s = Sheet(); s.hint("hint-tile-center", 4, 4)
-    frame(s, "", r, [(colour, alpha, 0, None), (TEXT, .10, 0, 1), ("#ffffff", .14, 1, 2)])
+    frame(s, "", r, [(colour, alpha, 0, None), *([(ACC, tint, 0, None)] if tint else []), *rim])
     s.margins("", *margins); s.margins("", 0, 0, 0, 0, "inset")
     frame(s, "mask", r, [("#000000", 1, 0, None)])
     shadow(s, "shadow", r, pad, strength); s.margins("shadow", pad, pad, pad, pad); s.margins("shadow", pad, pad, pad, pad, "inset")
@@ -188,7 +219,7 @@ def heading(f):
     s.margins("", 5, 5, 5, 5); s.write(f)
 
 def tabbar(f):
-    s = Sheet(); s.hint("hint-tile-center", 4, 4)
+    s = Sheet(); s.hint("hint-stretch-borders", 4, 4)
     # North: folder tab, opening into the page, with concave feet.
     r, m, mid = R_TAB, 2 * R_TAB, 8; h = 2 * r + mid; L = s.slot(2 * m + mid, h); R = L + 2 * m + mid
     # Fills only: QtSvg pads the bounds of stroked paths, which would shrink the slices.
@@ -204,13 +235,10 @@ def tabbar(f):
           rect(L + m, r, mid, mid, VIEW, id_="north-active-tab-center"), rect(L + m, r + mid, mid, r, VIEW, id_="north-active-tab-bottom"))
     # Tall enough to outgrow the header buttons, so the feet always reach the header line.
     s.margins("north-active-tab", 9, 16, 9, 16)
-    # Other edges: behind the open panel widget, and Kickoff's footer tabs. Plasma does not
-    # recolour the icon or label on top, so this is a soft tile rather than solid accent.
+    # Other edges: the open panel widget, matching the active task. Kickoff's footer tabs
+    # ask for the same "south" element, so they get this button too.
     for d in ("south", "east", "west"):
-        # Barely inset along the panel: Kickoff's slot is narrow and would leave a sliver,
-        # while the tray's is wide and nearly reaches the next icon.
-        dx, dy = (1, 4) if d == "south" else (4, 1)
-        pill(s, f"{d}-active-tab", dx, dy, R_CONTROL, [(ACC, .20)], (ACC, .50))
+        pill(s, f"{d}-active-tab", *((0, 1) if d == "south" else (1, 0)), R_BUTTON, *ACTIVE, solid=True, m=10)
         s.margins(f"{d}-active-tab", 5, 5, 5, 5)
     s.write(f)
 
@@ -263,27 +291,43 @@ def radio(f):
     x = s.slot(d + 8, d + 8); s.add(group("shadow", rect(x, 0, d + 8, d + 8, "#000000", .001) + glow(s, x + 14, 15, c, 3, "#0b1226", .14)))
     s.hint("hint-size", d, d); s.write(f)
 
-def items(f, spec, margins, r=R_CONTROL):
-    s = Sheet(); s.hint("hint-tile-center", 4, 4)
-    for name, layers in spec.items():
-        frame(s, name, r, layers); s.margins(name, *margins)
-    s.write(f)
-
-HOVER = [(ACC, .14, 0, None), (ACC, .34, 0, 1)]
-SEL = [(ACC, .22, 0, None), (ACC, .55, 0, 1)]
+# Panel buttons: (fills, edge)
+ACTIVE = [(ACC, SOFT)], None
+ACTIVE_HOVER = [(ACC, SOFT + .14)], None
+HOVERED = [(TEXT, .07)], (TEXT, .16)
+URGENT = [(ACC, .32)], (ACC, .85)
 
 def tasks(f):
-    s = Sheet(); s.hint("hint-tile-center", 4, 4)
-    st = {"normal": (.07, 0, .0), "hover": (.12, .16, .3), "focus": (0, .24, .5), "attention": (0, .55, .8), "minimized": (0, 0, 0), "progress": (0, .30, .5)}
-    for name, (tx, ac, br) in st.items():
-        # Set in from the slot, so that neighbouring icons keep some air between them
-        for edge in ("", "north-", "west-", "east-"):
-            dx, dy = (3, 4) if edge in ("west-", "east-") else (5, 4)
-            pill(s, edge + name, dx, dy, 7, [f for f in ((TEXT, tx), (ACC, ac)) if f[1]], (ACC, br or .001))
-        s.margins(name, 4, 4, 4, 4)
+    s = Sheet(); s.hint("hint-stretch-borders", 4, 4)
+    # Plasma asks for "<state>-hover" first and "hover" second; pinned launchers only have "launcher-hover".
+    running, asleep = (ACC, 1), (TEXT, .38)
+    st = {"normal": (([], None), False, running), "normal-hover": (HOVERED, False, running),
+          "minimized": (([], None), False, asleep), "minimized-hover": (HOVERED, False, asleep),
+          "launcher-hover": (HOVERED, False, None), "hover": (HOVERED, False, None),
+          "focus": (ACTIVE, True, None), "focus-hover": (ACTIVE_HOVER, True, None),
+          "attention": (URGENT, False, running), "attention-hover": (([(ACC, .45)], (ACC, 1)), False, running),
+          "progress": (([(TEXT, .18)], None), False, None)}
+    for edge, side in (("", "bottom"), ("north-", "top"), ("west-", "left"), ("east-", "right")):
+        for name, (look, solid, line) in st.items():
+            pill(s, edge + name, *((1, 0) if side in ("left", "right") else (0, 1)), R_BUTTON, *look, solid=solid, bar=line and (side, *line), m=10)
+            s.margins(edge + name, 4, 4, 4, 4)
     for d, p in (("bottom", "M0,0 L4,4 L8,0"), ("top", "M0,4 L4,0 L8,4"), ("left", "M4,0 L0,4 L4,8"), ("right", "M0,0 L4,4 L0,8")):
         x = s.slot(12, 12)
         s.add(f'<g id="group-expander-{d}"><rect x="{x}" y="0" width="12" height="12" {paint("#000000", .001)}/><path transform="translate({x + 2},3)" d="{p}" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-width="1.2" stroke-opacity=".7"/></g>')
+    s.write(f)
+
+def viewitem(f):
+    """Current row or tile in the application menu and other popups. Plasma asks for "hover" there,
+    and fades it to 60% while the pointer or focus is elsewhere."""
+    s = Sheet(); s.hint("hint-stretch-borders", 4, 4)
+    for name, look in (("normal", ([], None)), ("hover", ACTIVE), ("selected", ACTIVE), ("selected+hover", ACTIVE_HOVER)):
+        pill(s, name, 0, 0, R_CONTROL, *look, solid=look[0] != []); s.margins(name, 4, 4, 4, 4)
+    s.write(f)
+
+def pager(f):
+    s = Sheet(); s.hint("hint-stretch-borders", 4, 4)
+    for name, look in (("normal", ([(TEXT, .06)], (TEXT, .18))), ("hover", ([(TEXT, .12)], (TEXT, .30))), ("active", ACTIVE)):
+        pill(s, name, 0, 0, 5, *look, solid=name == "active"); s.margins(name, 2, 2, 2, 2)
     s.write(f)
 
 def buttons(f):
@@ -317,15 +361,15 @@ def line(f):
 
 def plasma():
     # Popups are solid, so the page and the folder tab opening into it are one white.
-    d = OUT / "plasma/desktoptheme" / ID; pop, pan, tip = (6, 6, 6, 6), (5, 5, 5, 5), (7, 7, 7, 7)
-    for sub, a_pop, a_pan in (("", 1, .80), ("translucent/", 1, .72), ("opaque/", 1, 1), ("solid/", 1, 1)):
+    d = OUT / "plasma/desktoptheme" / ID; pop, pan, tip = (6, 6, 6, 6), (2, 1, 2, 1), (7, 7, 7, 7)  # 0 would make Plasma fall back to the corner size
+    for sub, a_pop, a_pan in (("", 1, .86), ("translucent/", 1, .86), ("opaque/", 1, 1), ("solid/", 1, 1)):
         surface(d / f"{sub}dialogs/background.svg", a_pop, R_WINDOW, pop)
-        surface(d / f"{sub}widgets/panel-background.svg", a_pan, R_WINDOW, pan, pad=16, strength=.26, thick=True, colour=BG)
+        surface(d / f"{sub}widgets/panel-background.svg", a_pan, R_WINDOW, pan, pad=16, strength=.26, thick=True, colour=BG, rim=((TEXT, .16, 0, 1),), tint=.05)
         surface(d / f"{sub}widgets/tooltip.svg", .97 if a_pan < 1 else 1, 9, tip, pad=14, strength=.26)
         surface(d / f"{sub}widgets/background.svg", .97 if a_pan < 1 else 1, R_WINDOW, (10,) * 4, pad=16, strength=.26)
     w = d / "widgets"; heading(w / "plasmoidheading.svg"); tabbar(w / "tabbar.svg"); slider(w / "slider.svg")
-    switch(w / "switch.svg"); radio(w / "radiobutton.svg"); tasks(w / "tasks.svg"); buttons(w / "button.svg"); lineedit(w / "lineedit.svg"); line(w / "line.svg")
-    items(w / "viewitem.svg", {"normal": [(TEXT, .001, 0, None)], "hover": HOVER, "selected": SEL, "selected+hover": [(ACC, .30, 0, None), (ACC, .7, 0, 1)]}, (4, 4, 4, 4))
+    switch(w / "switch.svg"); radio(w / "radiobutton.svg"); tasks(w / "tasks.svg"); pager(w / "pager.svg"); buttons(w / "button.svg"); lineedit(w / "lineedit.svg"); line(w / "line.svg")
+    viewitem(w / "viewitem.svg")
     (d / "metadata.json").write_text(json.dumps({"KPlugin": {"Id": ID, "Name": "Breeze Revamped", "Description": "Plasma style with folder tabs; follows the colour scheme and accent",
         "Authors": [{"Name": "niruxxdaboi"}], "License": "GPL-3.0-or-later", "Version": "1.0"}, "X-Plasma-API-Minimum-Version": "6.0"}, indent=4) + "\n")
     (d / "plasmarc").write_text("[AdaptiveTransparency]\nenabled=true\n\n[BlurBehindEffect]\nenabled=true\n\n[ContrastEffect]\nenabled=false\n")
@@ -419,7 +463,7 @@ PaddingRight={pad}
 def colours(name, c):
     def grp(g, bg, alt, fg=None):
         return (f"[Colors:{g}]\nBackgroundNormal={bg}\nBackgroundAlternate={alt}\nDecorationFocus={c['accent']}\nDecorationHover={c['accent2']}\n"
-                f"ForegroundNormal={fg or c['text']}\nForegroundInactive={'225,235,250' if fg else c['muted']}\nForegroundActive={fg or c['accent']}\n"
+                f"ForegroundNormal={fg or c['text']}\nForegroundInactive={'225,235,250' if fg else c['muted']}\nForegroundActive={fg or c.get('active', c['accent'])}\n"
                 f"ForegroundLink={fg or c['link']}\nForegroundVisited={fg or c['visited']}\nForegroundNegative={c['neg']}\nForegroundNeutral={c['neu']}\nForegroundPositive={c['pos']}\n\n")
     out = "[ColorEffects:Disabled]\nColor=112,120,138\nColorAmount=0\nColorEffect=0\nContrastAmount=0.6\nContrastEffect=1\nIntensityAmount=0\nIntensityEffect=0\n\n[ColorEffects:Inactive]\nEnable=false\nChangeSelectionColor=false\n\n"
     out += grp("View", c["view"], c["view2"]) + grp("Window", c["window"], c["view2"]) + grp("Button", c["button"], c["view2"]) + grp("Header", c["header"], c["window"])

@@ -17,6 +17,10 @@ Use `install.sh` and `uninstall.sh` in the repository root. Building needs CMake
 ## Good to know
 
 - Title bar, tool bar and page share one colour per scheme (`view`, `window` and `header` in `generate.py`). Keep them equal.
+- Panel buttons are `tasks()`, `pager()` and the `south`/`east`/`west` part of `tabbar()` in `generate.py`: soft translucent accent (`SOFT`) with square corners (`R_BUTTON`) when active, a short accent line when running, a neutral tile on hover.
+- Highlights in the application menu and other popups are `viewitem()`, in the same soft accent. Plasma fades them to 60% while the pointer or keyboard focus is elsewhere.
+- Kickoff's footer tabs use the same graphic as open panel widgets, so they look the same.
+- With the panel opacity on *Adaptive*, Plasma makes the panel solid when a window touches it. Choose *Translucent* to keep the wallpaper tint.
 - Use the application style *Breeze Revamped*, not *Union*: plain Union has the CSS, but not what `kstyle/` paints.
 - The caption pill on selected files uses a private Dolphin function. If Dolphin changes it, selections fall back to solid accent.
 - Application context menus (panel, shadow, separators) are drawn in `frostedstyle.cpp`; menus in QtQuick apps come from `revamped.css`.
