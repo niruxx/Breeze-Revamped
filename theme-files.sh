@@ -1,5 +1,5 @@
-# Shared by install.sh, uninstall.sh and PKGBUILD. Sourced, not run.
-# Names of everything this repository installs, so all three always agree.
+# Shared by install.sh and uninstall.sh. Sourced, not run.
+# Names of everything this repository installs, so both always agree.
 
 BR_RETIRED=(Breeze_Revamped Breeze_RevampedDark)  # earlier non-frosted themes: only ever removed
 BR_STYLES=(BreezeRevamped "${BR_RETIRED[@]}")                          # Plasma styles
